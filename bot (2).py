@@ -1,3 +1,33 @@
+import os
+import asyncio
+from telegram.ext import Application
+
+# Ваш основной код...
+
+async def main():
+    # Получаем токен из переменных окружения
+    TOKEN = os.environ.get('TELEGRAM_BOT_TOKEN')
+    if not TOKEN:
+        print("❌ Токен не найден! Установите TELEGRAM_BOT_TOKEN")
+        return
+    
+    application = Application.builder().token(TOKEN).build()
+    
+    # Ваши обработчики...
+    
+    print("🤖 Бот запущен на Northflank!")
+    
+    # Бесконечный цикл с перезапуском при ошибках
+    while True:
+        try:
+            await application.run_polling()
+        except Exception as e:
+            print(f"❌ Ошибка: {e}")
+            print("🔄 Перезапуск через 10 секунд...")
+            await asyncio.sleep(10)
+
+if __name__ == '__main__':
+    asyncio.run(main())
 import logging
 from telegram import Update, ReplyKeyboardMarkup, ReplyKeyboardRemove
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes, ConversationHandler
